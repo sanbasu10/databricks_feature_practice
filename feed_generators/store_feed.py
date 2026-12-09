@@ -22,13 +22,61 @@ from datetime import timedelta
 
 from feed_common import fmt_ts, run_daily_master_feed
 
-LOCATIONS = [("Austin", "TX"), ("Dallas", "TX"), ("Seattle", "WA"), ("Denver", "CO"),
-             ("Chicago", "IL"), ("Boston", "MA"), ("Phoenix", "AZ"), ("Atlanta", "GA"),
-             ("Portland", "OR"), ("Miami", "FL"), ("San Diego", "CA"), ("Nashville", "TN")]
+LOCATIONS = [
+    ("London", "Greater London"),
+    ("Manchester", "Greater Manchester"),
+    ("Birmingham", "West Midlands"),
+    ("Leeds", "West Yorkshire"),
+    ("Liverpool", "Merseyside"),
+    ("Bristol", "South West"),
+    ("Sheffield", "South Yorkshire"),
+    ("Newcastle", "Tyne and Wear"),
+    ("Nottingham", "Nottinghamshire"),
+    ("Leicester", "Leicestershire"),
+    ("Coventry", "West Midlands"),
+    ("Bradford", "West Yorkshire"),
+    ("Cambridge", "Cambridgeshire"),
+    ("Oxford", "Oxfordshire"),
+    ("York", "North Yorkshire"),
+    ("Bath", "Somerset"),
+    ("Brighton", "East Sussex"),
+    ("Southampton", "Hampshire"),
+    ("Portsmouth", "Hampshire"),
+    ("Plymouth", "Devon"),
+    ("Exeter", "Devon"),
+    ("Norwich", "Norfolk"),
+    ("Ipswich", "Suffolk"),
+    ("Reading", "Berkshire"),
+    ("Milton Keynes", "Buckinghamshire"),
+    ("Luton", "Bedfordshire"),
+    ("Chelmsford", "Essex"),
+    ("Canterbury", "Kent"),
+    ("Maidstone", "Kent"),
+    ("Guildford", "Surrey"),
+    ("Woking", "Surrey"),
+    ("Swindon", "Wiltshire"),
+    ("Gloucester", "Gloucestershire"),
+    ("Worcester", "Worcestershire"),
+    ("Hereford", "Herefordshire"),
+    ("Chester", "Cheshire"),
+    ("Preston", "Lancashire"),
+    ("Blackpool", "Lancashire"),
+    ("Carlisle", "Cumbria"),
+    ("Durham", "County Durham"),
+    ("Sunderland", "Tyne and Wear"),
+    ("Aberdeen", "Scotland"),
+    ("Edinburgh", "Scotland"),
+    ("Glasgow", "Scotland"),
+    ("Dundee", "Scotland"),
+    ("Cardiff", "Wales"),
+    ("Swansea", "Wales"),
+    ("Newport", "Wales"),
+    ("Belfast", "Northern Ireland"),
+    ("Derry", "Northern Ireland")]
 PREFIXES = ["Downtown", "Uptown", "Riverside", "Westside", "Eastgate", "Northpoint", "Lakeside"]
 STORE_TYPES = ["Supermarket", "Express", "Hypermarket", "Neighborhood"]
-FIRST = ["Priya", "James", "Maria", "Chen", "Aisha", "Lucas", "Sofia", "Omar", "Emma", "Raj"]
-LAST = ["Shah", "Smith", "Garcia", "Wang", "Khan", "Brown", "Rossi", "Ali", "Jones", "Patel"]
+FIRST = ["Priya", "James", "Maria", "Chen",  "Lucas", "Sofia",  "Emma", "Raj"]
+LAST = ["Smith", "Garcia", "Wang", "Brown", "Rossi", "Jones", "Patel"]
 
 
 def manager():

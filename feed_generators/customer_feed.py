@@ -23,13 +23,75 @@ from datetime import timedelta
 
 from feed_common import fmt_ts, run_daily_master_feed
 
-FIRST = ["Maria", "James", "Priya", "Chen", "Aisha", "Lucas", "Sofia", "Omar", "Emma", "Raj",
-         "Noah", "Olivia", "Liam", "Ava", "Mateo", "Zara", "Ethan", "Mia", "Arjun", "Grace"]
-LAST = ["Garcia", "Smith", "Shah", "Wang", "Khan", "Brown", "Rossi", "Ali", "Jones", "Patel",
-        "Kim", "Nguyen", "Lopez", "Miller", "Davis", "Silva", "Ito", "Basu", "Cohen", "Moore"]
-LOCATIONS = [("Austin", "TX"), ("Dallas", "TX"), ("Seattle", "WA"), ("Denver", "CO"),
-             ("Chicago", "IL"), ("Boston", "MA"), ("Phoenix", "AZ"), ("Atlanta", "GA"),
-             ("Portland", "OR"), ("Miami", "FL"), ("San Diego", "CA"), ("Nashville", "TN")]
+FIRST = [
+    "Oliver", "George", "Harry", "Jack", "Charlie", "Thomas", "William", "Noah", "Oscar", "James",
+    "Olivia", "Amelia", "Isla", "Ava", "Emily", "Sophia", "Grace", "Lily", "Mia", "Ella",
+    "Muhammad", "Leo", "Arthur", "Henry", "Freddie", "Alfie", "Archie", "Theo", "Ethan", "Lucas",
+    "Charlotte", "Isabella", "Poppy", "Florence", "Evie", "Sienna", "Daisy", "Alice", "Ruby", "Ivy",
+    "Yash", "Christopher", "Jacob", "Daniel", "William", "James", "Ethan", "Alexander", "Michael",
+    "Benjamin", "Daniel", "Logan", "Gabriel", "Jackson", "Jackson", "Priya", "Arjun", "Zara", "Hannah", "Daniel", "Benjamin", "Jacob", "Mason"
+]
+
+LAST = [
+    "Smith", "Jones", "Taylor", "Brown", "Williams", "Wilson", "Johnson", "Davies", "Patel", "Robinson",
+    "Wright", "Thompson", "Evans", "Walker", "White", "Roberts", "Green", "Hall", "Wood", "Jackson",
+    "Clarke", "Harris", "Lewis", "Martin", "Lee", "Turner", "Hill", "Cooper", "Ward", "Morris",
+    "Moore", "Clark", "King", "Baker", "Harrison", "Morgan", "Allen", "James", "Scott", "Phillips",
+    "Basu", "Sharma", "Ramamurthy", "John", "Singh", "Murphy", "Kelly", "Campbell", "Mitchell", "Parker"
+]
+
+LOCATIONS = [
+    ("London", "Greater London"),
+    ("Manchester", "Greater Manchester"),
+    ("Birmingham", "West Midlands"),
+    ("Leeds", "West Yorkshire"),
+    ("Liverpool", "Merseyside"),
+    ("Bristol", "South West"),
+    ("Sheffield", "South Yorkshire"),
+    ("Newcastle", "Tyne and Wear"),
+    ("Nottingham", "Nottinghamshire"),
+    ("Leicester", "Leicestershire"),
+    ("Coventry", "West Midlands"),
+    ("Bradford", "West Yorkshire"),
+    ("Cambridge", "Cambridgeshire"),
+    ("Oxford", "Oxfordshire"),
+    ("York", "North Yorkshire"),
+    ("Bath", "Somerset"),
+    ("Brighton", "East Sussex"),
+    ("Southampton", "Hampshire"),
+    ("Portsmouth", "Hampshire"),
+    ("Plymouth", "Devon"),
+    ("Exeter", "Devon"),
+    ("Norwich", "Norfolk"),
+    ("Ipswich", "Suffolk"),
+    ("Reading", "Berkshire"),
+    ("Milton Keynes", "Buckinghamshire"),
+    ("Luton", "Bedfordshire"),
+    ("Chelmsford", "Essex"),
+    ("Canterbury", "Kent"),
+    ("Maidstone", "Kent"),
+    ("Guildford", "Surrey"),
+    ("Woking", "Surrey"),
+    ("Swindon", "Wiltshire"),
+    ("Gloucester", "Gloucestershire"),
+    ("Worcester", "Worcestershire"),
+    ("Hereford", "Herefordshire"),
+    ("Chester", "Cheshire"),
+    ("Preston", "Lancashire"),
+    ("Blackpool", "Lancashire"),
+    ("Carlisle", "Cumbria"),
+    ("Durham", "County Durham"),
+    ("Sunderland", "Tyne and Wear"),
+    ("Aberdeen", "Scotland"),
+    ("Edinburgh", "Scotland"),
+    ("Glasgow", "Scotland"),
+    ("Dundee", "Scotland"),
+    ("Cardiff", "Wales"),
+    ("Swansea", "Wales"),
+    ("Newport", "Wales"),
+    ("Belfast", "Northern Ireland"),
+    ("Derry", "Northern Ireland")
+]
 TIERS = ["Bronze", "Silver", "Gold", "Platinum"]
 DOMAINS = ["example.com", "mail.example.org", "inbox.example.net"]
 

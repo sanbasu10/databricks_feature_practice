@@ -27,10 +27,11 @@ CATALOG = {
     "Snacks": (["Chips", "Cookies", "Crackers", "Nuts"], (1.5, 9.0)),
     "Household": (["Detergent", "Paper Towels", "Soap", "Sponges"], (2.0, 25.0)),
     "Frozen": (["Pizza", "Ice Cream", "Peas", "Fries"], (2.5, 14.0)),
+    "Proteins": (["Chicken", "Mutton", "Eggs", "Prawn","Fish"], (3.0, 20.0)),
+    "Pantry": (["Rice", "Pasta", "Noodles", "Canned Soup"], (1.0, 10.0)),
 }
 BRANDS = ["FreshFarm", "DailyBest", "GreenLeaf", "HomeChoice", "ValueMart", "PrimePick"]
 ADJECTIVES = ["Organic", "Classic", "Premium", "Family Size", "Lite", "Original"]
-
 
 def make_record(n, ts):
     category = random.choice(list(CATALOG))
