@@ -1,0 +1,20 @@
+# CONTINUOUS pipeline: transactions only.
+# Runs nonstop: new transaction files reach silver within seconds.
+# Serverless compute is billed the whole time it runs, so stop it
+# (Jobs & Pipelines -> Stop) when you're not practicing.
+resources:
+  pipelines:
+    retail_transactions_stream:
+      name: retail_transactions_stream
+      catalog: de_prod
+      schema: dbx_bronze_prod
+      serverless: true
+      continuous: true
+      channel: CURRENT
+      libraries:
+        - glob:
+            include: ../transformations/transactions_stream/**
+      configuration:
+        landing_path: /Volumes/de_prod/dbx_landing_prod/landing
+        bronze_schema: de_prod.dbx_bronze_prod
+        silver_schema: de_prod.dbx_silver_prod
