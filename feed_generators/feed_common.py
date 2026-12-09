@@ -23,15 +23,51 @@ from datetime import datetime, timezone
 # ---------------------------------------------------------------------------
 BASE_PATH = "/Volumes/de_prod/dbx_landing_prod/landing"
 
+# ---------------------------------------------------------------------------
+# Regions: one transaction feed per region
+# ---------------------------------------------------------------------------
+# slug (used in folder names and CLI options) -> region name (used in data)
+REGIONS = {
+    "england": "England",
+    "ireland": "Ireland",
+    "wales": "Wales",
+    "scotland": "Scotland",
+    "northern_ireland": "Northern Ireland",
+}
+
 FEED_DIRS = {
-    "transaction": "json_transaction_feed_1",
     "product": "json_product_feed_1",
     "store": "json_store_feed_1",
     "customer": "json_customer_feed_1",
+    # transaction_england -> json_transaction_feed_england, and so on
+    **{f"transaction_{slug}": f"json_transaction_feed_{slug}" for slug in REGIONS},
 }
 
 # Starting sizes of the master data, used on the first run.
+# 25 stores = 5 per region.
 INITIAL_COUNTS = {"product": 500, "store": 25, "customer": 2000}
+
+# Republic of Ireland locations (city, county). The store and customer
+# feeds add these to their UK location lists.
+IRELAND_LOCATIONS = [
+    ("Dublin", "County Dublin"),
+    ("Cork", "County Cork"),
+    ("Galway", "County Galway"),
+    ("Limerick", "County Limerick"),
+    ("Waterford", "County Waterford"),
+]
+_IRELAND_COUNTIES = {county for _, county in IRELAND_LOCATIONS}
+
+
+def region_for(county: str) -> str:
+    """Region of a (city, county) location. In the location lists, Scotland,
+    Wales and Northern Ireland use the country as the county; any other UK
+    county is in England."""
+    if county in ("Scotland", "Wales", "Northern Ireland"):
+        return county
+    if county in _IRELAND_COUNTIES:
+        return "Ireland"
+    return "England"
 
 TS_FORMAT = "%Y-%m-%d %H:%M:%S"
 
@@ -67,7 +103,10 @@ def parse_args(description: str, extra=None):
 def write_json_atomic(directory: str, prefix: str, records: list, ts: datetime) -> str:
     """Write records as one JSON array file. Returns the final path."""
     os.makedirs(directory, exist_ok=True)
-    name = f"{prefix}_{ts.strftime('%Y%m%d_%H%M%S')}_{uuid.uuid4().hex[:8]}.json"
+    # Microseconds from the wall clock, so names sort in write order even
+    # when several files are written within one second.
+    written = datetime.now(timezone.utc)
+    name = f"{prefix}_{written.strftime('%Y%m%d_%H%M%S_%f')}_{uuid.uuid4().hex[:8]}.json"
     final_path = os.path.join(directory, name)
     tmp_path = os.path.join(directory, f"_tmp_{name}")
     with open(tmp_path, "w") as f:

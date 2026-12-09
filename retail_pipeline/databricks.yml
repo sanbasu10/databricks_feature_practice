@@ -1,0 +1,12 @@
+bundle:
+  name: retail_pipeline
+
+include:
+  - resources/*.yml
+
+targets:
+  dev:
+    mode: development   # pipeline runs in development mode, name prefixed with [dev <user>]
+    default: true
+    # workspace:
+    #   host: https://<your-workspace>.cloud.databricks.com
